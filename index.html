@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocinas del mundo</title>
+<meta name="claude:search" content="Web de cocina internacional con apartados para explorar cocinas de distintos países, especias, técnicas y una receta paso a paso. Se navega con botones que hacen transiciones animadas entre secciones y fichas que se abren para ver más. Estilo cálido en rojo guindilla, berenjena y azafrán con ilustraciones de platos. Incluye un formulario de contacto para dejar tu correo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#1d0f17);--ink:light-dark(#22101a,#fbeee4);--soft:light-dark(#6b4d58,#cdb3bd);
+--red:#d7261e;--red2:light-dark(#b81d16,#e2463e);--plum:#2a1420;--sun:#ffb703;--card:light-dark(#ffffff,#2b1823);--line:light-dark(#ecdcd0,#43293a);
+--hd:"Syne",system-ui,sans-serif;--bd:"Manrope",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--bd);overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid currentColor;background:transparent;font-weight:700;transition:transform .25s,background .25s,color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.fill{background:var(--sun);border-color:var(--sun);color:var(--plum)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn svg{width:18px;height:18px;transition:transform .25s}
+.btn:hover svg{transform:translateX(4px)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:var(--plum);color:#fbeee4}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px var(--hd);background:none;border:0;padding:0;color:inherit}
+.logo svg{width:36px;height:36px;flex:none}
+@media(max-width:420px){header .logo{font-size:17px}}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav button{background:none;border:0;min-height:44px;padding:0 14px;border-radius:999px;font-weight:700;color:#e9d3dc;position:relative;transition:color .2s,background .2s}
+nav button:hover{color:#fff;background:#ffffff14}
+nav button.on{color:var(--plum);background:var(--sun)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;color:#fff}
+.burger svg{width:26px;height:26px}
+@media(max-width:900px){
+ .burger{display:block}
+ nav{position:absolute;left:0;right:0;top:100%;background:var(--plum);clip-path:inset(0 0 100% 0);transition:clip-path .4s ease}
+ nav.open{clip-path:inset(0 0 0 0)}
+ nav ul{flex-direction:column;padding:8px 16px 20px}
+ nav button{width:100%;text-align:start}
+}
+
+/* views + transitions */
+.view{display:none}
+.view.on{display:block;animation:enter .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.curtain{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;grid-template-columns:1fr 1fr 1fr}
+.curtain i{background:var(--red);transform:scaleY(0);transform-origin:bottom}
+.curtain i:nth-child(2){background:var(--sun)}
+.curtain i:nth-child(3){background:var(--plum)}
+.curtain.in i{animation:cin .45s cubic-bezier(.7,0,.3,1) forwards}
+.curtain.out i{transform:scaleY(1);transform-origin:top;animation:cout .45s cubic-bezier(.7,0,.3,1) forwards}
+.curtain i:nth-child(2){animation-delay:.06s!important}.curtain i:nth-child(3){animation-delay:.12s!important}
+@keyframes cin{to{transform:scaleY(1)}}
+@keyframes cout{to{transform:scaleY(0)}}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* hero */
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:32px;min-height:calc(100svh - 68px);padding-block:48px}
+.hero p{font-size:18px;color:#ffe9e2}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero svg.art{width:100%;height:auto;max-height:72vh}
+.steam path{animation:steam 3.5s ease-in-out infinite;opacity:.0}
+.steam path:nth-child(2){animation-delay:1.1s}.steam path:nth-child(3){animation-delay:2.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(20px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-40px)}}
+.float{animation:float 5s ease-in-out infinite}
+.float.b{animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-12px) rotate(4deg)}}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;min-height:0;text-align:start}.hero svg.art{max-height:44vh}}
+
+.ticker{background:var(--plum);color:var(--sun);overflow:hidden;white-space:nowrap;font:700 20px var(--hd);padding:16px 0}
+.ticker div{display:inline-block;animation:tick 40s linear infinite}
+.ticker span{margin:0 22px}.ticker span::after{content:"•";margin-left:44px;color:#fff6}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+section.band{padding:clamp(56px,8vw,96px) 0}
+.lead{font-size:18px;color:var(--soft)}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px;margin-top:36px}
+.path{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:start;display:flex;flex-direction:column;gap:10px;transition:transform .3s,box-shadow .3s}
+.path:hover{transform:translateY(-6px);box-shadow:0 20px 40px -20px #2a142066}
+.path svg{width:64px;height:64px}
+.path b{font:700 22px var(--hd)}
+.path span{color:var(--soft)}
+.path em{font-style:normal;font-weight:700;color:var(--red2);margin-top:auto}
+
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:center}
+.quote{background:var(--sun);color:var(--plum)}
+.quote blockquote{margin:0;font:800 clamp(26px,3.6vw,40px)/1.15 var(--hd);max-width:24ch}
+.quote small{display:block;margin-top:16px;font:500 16px var(--bd)}
+
+/* page head */
+.phead{background:var(--plum);color:#fbeee4;padding:clamp(48px,7vw,80px) 0 clamp(40px,5vw,56px)}
+.phead p{color:#d9c0ca;font-size:18px}
+.phead.r{background:var(--red);color:#fff}.phead.r p{color:#ffe1da}
+.phead.s{background:var(--sun);color:var(--plum)}.phead.s p{color:#5a3442}
+
+/* cuisines */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;transition:all .2s}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.phead .chip{background:transparent;border-color:#ffffff80;color:inherit}
+.phead .chip.on{background:var(--sun);border-color:var(--sun);color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px;padding:40px 0 80px}
+.cz{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,opacity .4s}
+.cz:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 50px -24px #2a142088}
+.cz .pic{aspect-ratio:5/4;display:grid;place-items:center;overflow:hidden}
+.cz .pic svg{width:78%;transition:transform .5s}
+.cz:hover .pic svg{transform:scale(1.08) rotate(-4deg)}
+.cz .tx{padding:20px 22px 22px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cz small{color:var(--soft);font-weight:700}
+.cz h3{margin:0}
+.cz p{color:var(--soft);margin:4px 0 14px;font-size:15px}
+.cz .btn{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 18px;font-size:15px;color:var(--red2)}
+.cz.hide{display:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:#14080ecc;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.box{background:var(--bg);color:var(--ink);width:min(880px,100%);max-height:calc(100svh - 32px);overflow:auto;border-radius:28px;transform:translateY(40px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal.open .box{transform:none}
+.mtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:8px;padding:28px;color:#fff}
+.mtop svg{width:100%;max-width:260px}
+.mtop p{color:#fff;opacity:.9;margin:0}
+.mbody{padding:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.mbody h4{font:700 18px var(--hd);margin:0 0 10px}
+.mbody ul{margin:0;padding-left:20px}
+.mbody li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{padding:4px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
+.meter{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px;margin-bottom:8px;font-size:14px}
+.meter div{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red);border-radius:9px;transition:width 1s cubic-bezier(.2,.8,.2,1) .3s}
+.fact{grid-column:1/-1;background:var(--sun);color:var(--plum);border-radius:20px;padding:18px 22px}
+.fact b{font-family:var(--hd)}
+.x{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--plum);font-size:24px;line-height:1;z-index:2;box-shadow:0 4px 14px #0003}
+@media(max-width:600px){.mtop{grid-template-columns:1fr}.mtop svg{max-width:200px}}
+
+/* spices */
+.spx{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;padding-block:48px 80px}
+.slist{display:flex;flex-direction:column;gap:8px}
+.slist button{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;border-radius:16px;border:2px solid transparent;background:var(--card);text-align:start;font-weight:700;transition:all .25s}
+.slist button i{width:28px;height:28px;border-radius:50%;flex:none;box-shadow:inset 0 -4px 0 #0002}
+.slist button:hover{transform:translateX(6px)}
+.slist button.on{border-color:var(--red);transform:translateX(10px)}
+.sp{border-radius:28px;padding:clamp(24px,4vw,44px);color:#fff;position:relative;overflow:hidden;min-height:440px;transition:background .5s}
+.sp .in{position:relative;animation:enter .5s both}
+.sp h3{font-size:clamp(32px,4vw,48px);font-weight:800}
+.sp p{opacity:.95;font-size:17px}
+.sp dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:24px 0 0}
+.sp dt{font-size:14px;opacity:.8}.sp dd{margin:0;font-weight:700;font-size:17px}
+.sp .blob{position:absolute;right:-60px;bottom:-60px;width:300px;height:300px;opacity:.25;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.spx{grid-template-columns:1fr}.slist{flex-direction:row;overflow-x:auto;padding-bottom:6px}.slist button{flex:none}.slist button:hover,.slist button.on{transform:none}}
+
+/* techniques */
+.acc{padding-block:40px 80px;display:flex;flex-direction:column;gap:14px}
+.ac{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.ac>button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 44px;align-items:center;gap:16px;padding:16px 20px;background:none;border:0;text-align:start}
+.ac>button svg.ic{width:56px;height:56px}
+.ac>button b{font:700 22px var(--hd);display:block}
+.ac>button span{color:var(--soft);font-size:15px}
+.ac .pl{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:26px;transition:transform .35s}
+.ac.open .pl{transform:rotate(45deg)}
+.ac .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.ac.open .more{grid-template-rows:1fr}
+.ac .more>div{overflow:hidden}
+.ac .more .pad{padding:0 20px 24px calc(20px + 56px + 16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.ac ol{margin:0;padding-left:20px}
+@media(max-width:600px){.ac .more .pad{padding-left:20px}.ac>button{grid-template-columns:44px minmax(0,1fr) 44px}.ac>button svg.ic{width:44px;height:44px}}
+
+/* recipe */
+.rtabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;padding-block:40px 80px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}
+.serv{display:flex;align-items:center;gap:12px;margin:6px 0 18px}
+.serv button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:22px;font-weight:700}
+.serv b{font:800 26px var(--hd);min-width:2ch;text-align:center}
+.ing{list-style:none;padding:0;margin:0}
+.ing label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ing input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.ing input:checked+span{text-decoration:line-through;color:var(--soft)}
+.ing em{font-style:normal;font-weight:700;margin-left:auto;white-space:nowrap}
+.prog{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:6px 0 22px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--sun));width:0;transition:width .5s}
+.step{min-height:190px}
+.step .n{font:800 72px/1 var(--hd);color:var(--red2)}
+.step p{font-size:19px;animation:enter .5s both}
+.nav2{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.dots{display:flex;gap:6px;margin-top:18px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:all .3s}
+.dots i.on{background:var(--red);width:28px;border-radius:9px}
+.meta{display:flex;flex-wrap:wrap;gap:18px;margin:8px 0 0;color:var(--soft);font-weight:700}
+.done{display:none;text-align:center;padding:16px 0}
+.done.on{display:block;animation:enter .6s both}
+@media(max-width:800px){.rec{grid-template-columns:1fr}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding-block:56px 90px;align-items:start}
+.ct ul{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:14px}
+.ct li{display:flex;gap:14px;align-items:flex-start}
+.ct li i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
+input.t,select,textarea{font-size:16px;min-height:50px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);transition:border-color .2s}
+input.t:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--red2);font-size:14px;min-height:1.2em;font-weight:700}
+.ok{position:absolute;inset:0;background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;clip-path:circle(0 at 50% 100%);transition:clip-path .8s cubic-bezier(.7,0,.3,1)}
+.ok.on{clip-path:circle(150% at 50% 100%)}
+.ok svg{width:90px;height:90px;margin-bottom:12px}
+.ok svg path{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset .6s .6s}
+.ok.on svg path{stroke-dashoffset:0}
+.ok p{color:#ffe9e2}
+.ok .btn{margin-top:12px}
+@media(max-width:800px){.ct{grid-template-columns:1fr}}
+
+footer{background:var(--plum);color:#d9c0ca;padding:48px 0 32px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer nav ul{flex-wrap:wrap}
+footer .logo{color:#fff}
+footer button.l{background:none;border:0;color:#d9c0ca;min-height:44px;padding:0 10px;font-weight:700}
+footer button.l:hover{color:var(--sun)}
+.top{position:fixed;right:18px;bottom:18px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--sun);color:var(--plum);box-shadow:0 8px 20px #0004;opacity:0;transform:translateY(20px);transition:all .3s;pointer-events:none}
+.top.on{opacity:1;transform:none;pointer-events:auto}
+.top svg{width:22px;height:22px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap bar">
+  <button class="logo" data-go="inicio" aria-label="Ir al inicio">
+   <svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="#ffb703"/><path d="M6 22h28a14 14 0 0 1-28 0z" fill="#d7261e"/><path d="M14 12c0-4 4-4 4-8M22 12c0-4 4-4 4-8" stroke="#fbeee4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+   Cocinas del mundo
+  </button>
+  <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <nav id="nav"><ul>
+   <li><button data-go="inicio">Inicio</button></li>
+   <li><button data-go="cocinas">Cocinas</button></li>
+   <li><button data-go="especias">Especias</button></li>
+   <li><button data-go="tecnicas">Técnicas</button></li>
+   <li><button data-go="receta">Receta</button></li>
+   <li><button data-go="contacto">Contacto</button></li>
+  </ul></nav>
+ </div>
+</header>
+
+<div class="curtain" id="curtain"><i></i><i></i><i></i></div>
+
+<main>
+<!-- INICIO -->
+<div class="view" data-v="inicio">
+ <section class="hero">
+  <div class="wrap">
+   <div>
+    <h1>La vuelta al mundo en un plato</h1>
+    <p>Descubre qué se cocina en cada rincón del planeta: sus platos estrella, las especias que los perfuman, las técnicas que los hacen únicos y una receta para llevarlo todo a tu cocina.</p>
+    <div class="acts">
+     <button class="btn fill" data-go="cocinas">Explorar cocinas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+     <button class="btn" data-go="receta">Cocinar hoy</button>
+    </div>
+   </div>
+   <svg class="art" viewBox="0 0 520 460" aria-hidden="true">
+    <circle cx="270" cy="250" r="190" fill="#b81d16"/>
+    <circle cx="270" cy="250" r="150" fill="none" stroke="#ffb703" stroke-width="2" stroke-dasharray="4 10"/>
+    <g class="steam" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round">
+     <path d="M220 170c-20-25 20-40 0-70"/><path d="M270 160c-20-25 20-40 0-70"/><path d="M320 170c-20-25 20-40 0-70"/>
+    </g>
+    <ellipse cx="270" cy="372" rx="175" ry="22" fill="#2a1420" opacity=".35"/>
+    <path d="M110 220h320l-22 120a40 40 0 0 1-39 32H171a40 40 0 0 1-39-32z" fill="#2a1420"/>
+    <rect x="96" y="204" width="348" height="30" rx="15" fill="#43293a"/>
+    <rect x="70" y="228" width="50" height="18" rx="9" fill="#2a1420"/><rect x="420" y="228" width="50" height="18" rx="9" fill="#2a1420"/>
+    <ellipse cx="270" cy="212" rx="160" ry="14" fill="#ff7b2c"/>
+    <circle cx="210" cy="210" r="14" fill="#ffb703"/><circle cx="300" cy="208" r="10" fill="#fff3"/><circle cx="335" cy="212" r="12" fill="#5c9e3c"/>
+    <path d="M140 300h260" stroke="#ffb703" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+    <g class="float"><g transform="translate(70 90) rotate(-20)"><path d="M0 0c30-20 70-10 80 10-30 18-60 15-80-10z" fill="#5c9e3c"/><path d="M5 2 75 9" stroke="#2f6b1c" stroke-width="2"/></g></g>
+    <g class="float b"><g transform="translate(430 90)"><path d="M0 0c-10 30 0 80 18 100 8-22 4-70-18-100z" fill="#ffb703"/><path d="M-4 -6c4 0 8 3 8 8" stroke="#5c9e3c" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+    <g class="float"><g transform="translate(440 330)"><circle r="30" fill="#ffd84d"/><circle r="22" fill="#fff8c4"/><path d="M0-22V22M-22 0H22M-15-15 15 15M15-15-15 15" stroke="#ffd84d" stroke-width="3"/></g></g>
+    <g class="float b"><g transform="translate(70 330)"><circle r="26" fill="#e83a2e"/><path d="M-8-26c4-8 12-8 16 0" stroke="#5c9e3c" stroke-width="5" fill="none"/><circle cx="-8" cy="-6" r="5" fill="#fff6"/></g></g>
+   </svg>
+  </div>
+ </section>
+ <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+ <section class="band">
+  <div class="wrap">
+   <h2 class="rv">¿Por dónde empezamos?</h2>
+   <p class="lead rv">Cada apartado es una puerta distinta a la cocina del mundo. Pulsa una y te llevamos.</p>
+   <div class="paths">
+    <button class="path rv" data-go="cocinas"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#d7261e"/><path d="M10 28c8 2 10-6 18-4s6 10 14 8 10-8 12-6M14 44c8-4 14 2 22-2s10-4 16-2" stroke="#ffb703" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b>Cocinas del mundo</b><span>Ocho países, sus platos más queridos y lo que los hace especiales.</span><em>Explorar →</em></button>
+    <button class="path rv" data-go="especias"><svg viewBox="0 0 64 64"><circle cx="20" cy="40" r="14" fill="#ffb703"/><circle cx="42" cy="26" r="14" fill="#d7261e"/><circle cx="44" cy="48" r="10" fill="#8a4a2b"/></svg><b>Especias</b><span>El origen y el carácter de los sabores que viajan entre continentes.</span><em>Oler y descubrir →</em></button>
+    <button class="path rv" data-go="tecnicas"><svg viewBox="0 0 64 64"><circle cx="26" cy="36" r="18" fill="#2a1420"/><rect x="42" y="32" width="20" height="8" rx="4" fill="#2a1420"/><path d="M18 14c-4-5 4-7 0-12M30 14c-4-5 4-7 0-12" stroke="#d7261e" stroke-width="4" fill="none" stroke-linecap="round"/></svg><b>Técnicas</b><span>Cómo se cocina de verdad: del sofrito al tempura.</span><em>Aprender →</em></button>
+    <button class="path rv" data-go="receta"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="50" rx="6" fill="#ffb703"/><path d="M20 22h24M20 32h24M20 42h14" stroke="#2a1420" stroke-width="4" stroke-linecap="round"/></svg><b>Receta paso a paso</b><span>Elige un plato, ajusta raciones y cocina siguiendo cada paso.</span><em>A cocinar →</em></button>
+   </div>
+  </div>
+ </section>
+
+ <section class="band quote">
+  <div class="wrap split">
+   <div class="rv">
+    <blockquote>La cocina es el idioma que todo el mundo entiende sin traducción.</blockquote>
+    <small>Probar un plato de otro país es la forma más rápida de viajar sin moverse de casa.</small>
+   </div>
+   <div class="rv">
+    <p style="font-size:18px">Detrás de cada receta hay rutas comerciales, climas, cosechas y familias. El tomate viajó de América a Europa, el chile cruzó hasta la India y Tailandia, y las especias de Asia cambiaron para siempre la cocina mediterránea.</p>
+    <button class="btn" data-go="contacto" style="color:var(--plum)">Quiero saber más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+  </div>
+ </section>
+</div>
+
+<!-- COCINAS -->
+<div class="view" data-v="cocinas">
+ <section class="phead r"><div class="wrap">
+  <h2>Cocinas del mundo</h2>
+  <p>Filtra por continente y pulsa «Ver más» en cualquier país para abrir su ficha completa.</p>
+  <div class="chips" id="chips"></div>
+ </div></section>
+ <div class="wrap"><div class="grid" id="grid"></div></div>
+</div>
+
+<!-- ESPECIAS -->
+<div class="view" data-v="especias">
+ <section class="phead s"><div class="wrap">
+  <h2>El viaje de las especias</h2>
+  <p>Durante siglos valieron más que el oro y movieron barcos de un océano a otro. Elige una para conocerla.</p>
+ </div></section>
+ <div class="wrap spx">
+  <div class="slist" id="slist" role="tablist" aria-label="Especias"></div>
+  <div class="sp" id="sp" role="tabpanel" aria-live="polite"></div>
+ </div>
+</div>
+
+<!-- TÉCNICAS -->
+<div class="view" data-v="tecnicas">
+ <section class="phead"><div class="wrap">
+  <h2>Técnicas que cambian un plato</h2>
+  <p>El mismo ingrediente sabe distinto según cómo se cocine. Abre cada técnica para ver de dónde viene y cómo se hace.</p>
+ </div></section>
+ <div class="wrap acc" id="acc"></div>
+</div>
+
+<!-- RECETA -->
+<div class="view" data-v="receta">
+ <section class="phead r"><div class="wrap">
+  <h2>Cocina paso a paso</h2>
+  <p>Elige una receta, ajusta las raciones, marca los ingredientes que ya tienes y avanza a tu ritmo.</p>
+  <div class="rtabs" id="rtabs"></div>
+ </div></section>
+ <div class="wrap rec">
+  <div class="panel">
+   <h3 id="rname"></h3>
+   <div class="meta" id="rmeta"></div>
+   <div class="serv" style="margin-top:18px"><button id="minus" aria-label="Menos raciones">−</button><b id="srv">4</b><span>raciones</span><button id="plus" aria-label="Más raciones">+</button></div>
+   <ul class="ing" id="ing"></ul>
+  </div>
+  <div class="panel">
+   <h3>Preparación</h3>
+   <div class="prog"><i id="bar"></i></div>
+   <div class="step" id="step"></div>
+   <div class="done" id="done"><h3>¡Listo para servir!</h3><p style="margin:0 auto 14px">Buen provecho. ¿Te animas con otra cocina?</p><button class="btn red" data-go="cocinas">Ver más cocinas</button></div>
+   <div class="dots" id="dots"></div>
+   <div class="nav2"><button class="btn" id="prev">Anterior</button><button class="btn red" id="next">Siguiente paso</button></div>
+  </div>
+ </div>
+</div>
+
+<!-- CONTACTO -->
+<div class="view" data-v="contacto">
+ <section class="phead s"><div class="wrap">
+  <h2>¿Quieres saber más? Contáctanos</h2>
+  <p>Déjanos tu correo de Gmail y te escribiremos con nuevas recetas, rutas gastronómicas y respuestas a tus dudas.</p>
+ </div></section>
+ <div class="wrap ct">
+  <div class="rv">
+   <h3>Qué recibirás</h3>
+   <p class="lead">Nada de correo basura: solo cocina.</p>
+   <ul>
+    <li><i>1</i><div><b>Una cocina nueva cada mes</b><br><span class="lead" style="font-size:15px">Historia, platos y una receta probada.</span></div></li>
+    <li><i>2</i><div><b>Respuesta a tus preguntas</b><br><span class="lead" style="font-size:15px">¿Te ha salido mal algo? Cuéntanoslo y te ayudamos.</span></div></li>
+    <li><i>3</i><div><b>Guías de especias y técnicas</b><br><span class="lead" style="font-size:15px">Trucos para cocinar mejor con lo que ya tienes.</span></div></li>
+   </ul>
+  </div>
+  <form id="form" novalidate class="rv">
+   <h3 style="margin:0">Déjanos tus datos</h3>
+   <label class="f">Tu nombre<input class="t" id="fname" autocomplete="name" placeholder="¿Cómo te llamas?"></label>
+   <label class="f">Tu Gmail<input class="t" id="fmail" type="email" autocomplete="email" placeholder="tucorreo@gmail.com" required></label>
+   <label class="f">¿Qué te interesa?
+    <select id="ftopic"><option>Recetas de otros países</option><option>Especias y sabores</option><option>Técnicas de cocina</option><option>Un poco de todo</option></select>
+   </label>
+   <label class="f">Mensaje (opcional)<textarea id="fmsg" placeholder="Cuéntanos qué te gustaría aprender…"></textarea></label>
+   <div class="err" id="ferr" role="alert"></div>
+   <button class="btn red" type="submit" style="align-self:flex-start">Quiero que me contactéis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   <div class="ok" id="ok" aria-live="polite">
+    <svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#ffb703"/><path d="M26 46l13 13 25-27" fill="none" stroke="#2a1420" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h3 id="okt">¡Gracias!</h3>
+    <p id="okp"></p>
+    <button type="button" class="btn" id="again">Enviar otro</button>
+   </div>
+  </form>
+ </div>
+</div>
+</main>
+
+<footer>
+ <div class="wrap">
+  <button class="logo" data-go="inicio"><svg viewBox="0 0 40 40"><circle cx="20" cy="22" r="15" fill="#ffb703"/><path d="M6 22h28a14 14 0 0 1-28 0z" fill="#d7261e"/></svg>Cocinas del mundo</button>
+  <div>
+   <button class="l" data-go="cocinas">Cocinas</button><button class="l" data-go="especias">Especias</button><button class="l" data-go="tecnicas">Técnicas</button><button class="l" data-go="receta">Receta</button><button class="l" data-go="contacto">Contacto</button>
+  </div>
+ </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="box" id="box"></div></div>
+<button class="top" id="top" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- dish illustrations ---------- */
+const D={
+ramen:`<ellipse cx="100" cy="128" rx="78" ry="10" fill="#0002"/><path d="M22 72h156a78 56 0 0 1-156 0z" fill="#fff"/><path d="M22 72h156a78 56 0 0 1-156 0z" fill="none" stroke="#d7261e" stroke-width="4"/><path d="M40 98h120" stroke="#d7261e" stroke-width="3" stroke-dasharray="8 8"/><ellipse cx="100" cy="72" rx="78" ry="16" fill="#e9a23b"/><path d="M40 72q15-10 30 0t30 0 30 0 30 0" stroke="#ffe08a" stroke-width="5" fill="none"/><circle cx="72" cy="68" r="13" fill="#fff"/><circle cx="72" cy="68" r="7" fill="#ffb703"/><rect x="104" y="58" width="30" height="16" rx="6" fill="#c9774a"/><path d="M140 66h20" stroke="#5c9e3c" stroke-width="6" stroke-linecap="round"/><path d="M120 20l40 52M140 18l28 54" stroke="#8a4a2b" stroke-width="5" stroke-linecap="round"/>`,
+taco:`<ellipse cx="100" cy="132" rx="80" ry="10" fill="#0002"/><path d="M28 120a72 72 0 0 1 144 0z" fill="#f4c04f"/><path d="M40 112c10-30 30-40 60-42s50 14 60 42" fill="#9a3b1f"/><circle cx="64" cy="92" r="8" fill="#d7261e"/><circle cx="96" cy="78" r="7" fill="#d7261e"/><circle cx="134" cy="88" r="8" fill="#d7261e"/><path d="M58 80l10 8M110 74l8 10M146 98l-6 8" stroke="#5c9e3c" stroke-width="6" stroke-linecap="round"/><path d="M78 98h10M118 102h10" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M28 120a72 72 0 0 1 144 0" fill="none" stroke="#d9952a" stroke-width="6"/><path d="M150 44l10-10 10 10-10 10z" fill="#ffd84d"/>`,
+pizza:`<ellipse cx="100" cy="136" rx="80" ry="10" fill="#0002"/><circle cx="100" cy="78" r="70" fill="#e8a65a"/><circle cx="100" cy="78" r="58" fill="#d7261e"/><path d="M100 78 100 20M100 78l50 30M100 78l-50 30" stroke="#e8a65a" stroke-width="4"/><g fill="#fff6d6"><circle cx="80" cy="50" r="11"/><circle cx="128" cy="62" r="12"/><circle cx="96" cy="104" r="12"/><circle cx="70" cy="86" r="8"/></g><g fill="#3f8a2a"><ellipse cx="112" cy="40" rx="9" ry="5" transform="rotate(-30 112 40)"/><ellipse cx="64" cy="64" rx="9" ry="5" transform="rotate(40 64 64)"/><ellipse cx="124" cy="100" rx="9" ry="5"/></g>`,
+curry:`<ellipse cx="100" cy="132" rx="80" ry="10" fill="#0002"/><path d="M24 74h152a76 54 0 0 1-152 0z" fill="#c9a14a"/><path d="M24 74h152a76 54 0 0 1-152 0z" fill="none" stroke="#8a6420" stroke-width="3"/><ellipse cx="100" cy="74" rx="76" ry="16" fill="#e5761f"/><g fill="#f6c189"><rect x="56" y="64" width="16" height="12" rx="3"/><rect x="94" y="70" width="16" height="12" rx="3"/><rect x="128" y="62" width="16" height="12" rx="3"/></g><path d="M80 66c8 4 14 4 20 0M114 80c6 2 10 2 14 0" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="146" cy="78" r="4" fill="#3f8a2a"/><circle cx="62" cy="82" r="4" fill="#3f8a2a"/><ellipse cx="160" cy="36" rx="30" ry="12" fill="#f6d9a6"/><path d="M134 36q10-8 26 0t24 0" stroke="#e8b96a" stroke-width="3" fill="none"/>`,
+tagine:`<ellipse cx="100" cy="138" rx="84" ry="10" fill="#0002"/><ellipse cx="100" cy="118" rx="82" ry="18" fill="#1f6f8b"/><ellipse cx="100" cy="112" rx="70" ry="12" fill="#ffb703"/><path d="M38 112c16-40 40-80 62-96 22 16 46 56 62 96z" fill="#c4572a"/><path d="M52 100c14-30 30-56 48-70 18 14 34 40 48 70" fill="none" stroke="#ffb703" stroke-width="3" stroke-dasharray="6 6"/><circle cx="100" cy="14" r="8" fill="#c4572a"/><path d="M60 112h80" stroke="#1f6f8b" stroke-width="3"/>`,
+paella:`<ellipse cx="100" cy="134" rx="86" ry="10" fill="#0002"/><rect x="0" y="74" width="26" height="10" rx="5" fill="#2a1420"/><rect x="174" y="74" width="26" height="10" rx="5" fill="#2a1420"/><ellipse cx="100" cy="80" rx="80" ry="46" fill="#3a3a3a"/><ellipse cx="100" cy="78" rx="70" ry="38" fill="#f2b61f"/><g fill="none" stroke="#ff7b5c" stroke-width="9" stroke-linecap="round"><path d="M60 64a12 12 0 0 1 22 6"/><path d="M118 92a12 12 0 0 1 22 -6"/><path d="M110 56a12 12 0 0 1 18 10"/></g><g fill="#5c9e3c"><rect x="70" y="92" width="16" height="6" rx="3"/><rect x="140" y="64" width="16" height="6" rx="3"/><rect x="88" y="70" width="14" height="6" rx="3"/></g><path d="M40 82a14 14 0 0 1 22 -12z" fill="#fff36b"/><circle cx="126" cy="74" r="5" fill="#d7261e"/>`,
+ceviche:`<ellipse cx="100" cy="134" rx="84" ry="10" fill="#0002"/><ellipse cx="100" cy="96" rx="84" ry="34" fill="#fff"/><ellipse cx="100" cy="92" rx="66" ry="24" fill="#f3e9d8"/><g fill="#fff" stroke="#e6d4bd" stroke-width="2"><rect x="62" y="80" width="18" height="16" rx="3"/><rect x="88" y="74" width="18" height="16" rx="3"/><rect x="114" y="82" width="18" height="16" rx="3"/><rect x="86" y="94" width="18" height="14" rx="3"/></g><g fill="none" stroke="#a3326b" stroke-width="4"><ellipse cx="74" cy="72" rx="12" ry="6"/><ellipse cx="128" cy="76" rx="10" ry="5"/></g><circle cx="140" cy="98" r="10" fill="#f39b3a"/><path d="M40 52a24 24 0 0 1 40 0z" fill="#6fbf3a"/><path d="M44 52a20 20 0 0 1 32 0" fill="#c6ea7a"/><circle cx="110" cy="70" r="4" fill="#3f8a2a"/><circle cx="66" cy="100" r="4" fill="#d7261e"/>`,
+padthai:`<ellipse cx="100" cy="134" rx="84" ry="10" fill="#0002"/><ellipse cx="100" cy="96" rx="84" ry="34" fill="#2a8a8a"/><ellipse cx="100" cy="92" rx="70" ry="26" fill="#f3d38a"/><g fill="none" stroke="#e5b154" stroke-width="4" stroke-linecap="round"><path d="M40 92q20-14 40 0t40 0 40 0"/><path d="M48 102q20-12 40 0t40 0 30-4"/><path d="M50 80q20-10 40 0t40 0 26 0"/></g><g fill="#ff8a6a"><path d="M74 78a10 10 0 0 1 18 4z"/><path d="M118 96a10 10 0 0 1 18 4z"/></g><g fill="#8a4a2b"><circle cx="96" cy="88" r="3"/><circle cx="104" cy="92" r="3"/><circle cx="100" cy="84" r="3"/></g><path d="M140 70h20M62 108h18" stroke="#5c9e3c" stroke-width="5" stroke-linecap="round"/><path d="M150 50a16 16 0 0 1 24 18z" fill="#9ad14a"/>`
+};
+const svg=k=>`<svg viewBox="0 0 200 150" aria-hidden="true">${D[k]}</svg>`;
+
+/* ---------- data ---------- */
+const C=[
+{id:'mexico',n:'México',c:'América',d:'taco',bg:'#1f7a4d',dish:'Tacos al pastor',
+ s:'Maíz, chiles y una mezcla de herencia indígena y española.',
+ long:'La cocina mexicana se construye sobre el maíz nixtamalizado, el frijol y una enorme variedad de chiles frescos y secos. Cada región tiene su identidad: los moles de Oaxaca, la cochinita pibil de Yucatán o la carne asada del norte.',
+ dishes:['Tacos al pastor','Mole poblano','Pozole','Chiles en nogada','Cochinita pibil'],
+ ing:['Maíz','Chile ancho','Aguacate','Cilantro','Lima','Cacao','Frijol'],
+ f:{Picante:80,Ácido:60,Dulce:35,Umami:55},
+ fact:'La cocina tradicional mexicana fue declarada Patrimonio Cultural Inmaterial por la UNESCO en 2010.'},
+{id:'japon',n:'Japón',c:'Asia',d:'ramen',bg:'#2a1420',dish:'Ramen',
+ s:'Precisión, temporada y el sabor profundo del umami.',
+ long:'La cocina japonesa respeta el ingrediente y su temporada. El caldo dashi, hecho con alga kombu y bonito seco, es la base de muchos platos y la puerta de entrada al umami, el quinto sabor.',
+ dishes:['Ramen','Sushi','Tempura','Okonomiyaki','Miso shiru'],
+ ing:['Arroz','Kombu','Bonito seco','Miso','Salsa de soja','Mirin','Jengibre'],
+ f:{Picante:15,Ácido:30,Dulce:40,Umami:95},
+ fact:'El washoku, la cocina tradicional japonesa, es Patrimonio Cultural Inmaterial de la UNESCO desde 2013.'},
+{id:'italia',n:'Italia',c:'Europa',d:'pizza',bg:'#1f6f8b',dish:'Pizza napolitana',
+ s:'Pocos ingredientes, de muy buena calidad.',
+ long:'Italia es un mosaico de cocinas regionales: mantequilla y arroz en el norte, aceite de oliva, tomate y pasta seca en el sur. La regla de oro es no esconder el producto.',
+ dishes:['Pizza napolitana','Risotto alla milanese','Carbonara','Lasaña','Ossobuco'],
+ ing:['Tomate','Albahaca','Aceite de oliva','Parmigiano','Ajo','Mozzarella','Trigo duro'],
+ f:{Picante:20,Ácido:55,Dulce:35,Umami:75},
+ fact:'El arte del pizzaiuolo napolitano fue reconocido por la UNESCO como Patrimonio Cultural Inmaterial en 2017.'},
+{id:'india',n:'India',c:'Asia',d:'curry',bg:'#c4572a',dish:'Curry y arroz basmati',
+ s:'Especias tostadas, capas de aroma y mil versiones regionales.',
+ long:'En la India cada familia tiene su propia mezcla de especias, o masala. Las especias se tuestan en grasa caliente (tadka) para liberar su aroma antes de añadir el resto del plato.',
+ dishes:['Butter chicken','Biryani','Dal','Masala dosa','Palak paneer'],
+ ing:['Cúrcuma','Comino','Cardamomo','Garam masala','Ghee','Lentejas','Yogur'],
+ f:{Picante:85,Ácido:40,Dulce:30,Umami:50},
+ fact:'El chile no es originario de la India: llegó desde América con los portugueses en el siglo XVI.'},
+{id:'marruecos',n:'Marruecos',c:'África',d:'tagine',bg:'#8a3b1f',dish:'Tajín de cordero',
+ s:'Dulce y salado a la vez, cocinado a fuego lento.',
+ long:'La cocina marroquí combina influencias bereberes, árabes y andalusíes. El tajín, una cazuela de barro con tapa cónica, cocina despacio carnes con frutas secas, limón encurtido y especias.',
+ dishes:['Tajín de cordero','Cuscús','Pastela','Harira','Kefta'],
+ ing:['Ras el hanout','Limón encurtido','Dátiles','Almendras','Canela','Azafrán','Menta'],
+ f:{Picante:40,Ácido:45,Dulce:70,Umami:45},
+ fact:'Ras el hanout significa «cabeza de la tienda»: la mejor mezcla que el especiero tiene para ofrecer.'},
+{id:'espana',n:'España',c:'Europa',d:'paella',bg:'#b81d16',dish:'Paella valenciana',
+ s:'Aceite de oliva, sofrito y cocina de mercado.',
+ long:'De las tapas al cocido, la cocina española gira alrededor del aceite de oliva, el pimentón, el ajo y el producto local. Cada comunidad defiende sus platos con orgullo.',
+ dishes:['Paella valenciana','Tortilla de patatas','Gazpacho','Pulpo a la gallega','Fabada'],
+ ing:['Aceite de oliva','Pimentón','Azafrán','Ajo','Tomate','Arroz bomba','Jamón'],
+ f:{Picante:25,Ácido:45,Dulce:30,Umami:70},
+ fact:'La paella valenciana tradicional lleva pollo, conejo, judía verde y garrofó, no marisco.'},
+{id:'peru',n:'Perú',c:'América',d:'ceviche',bg:'#a3326b',dish:'Ceviche',
+ s:'Fusión de los Andes, el Pacífico, Asia y Europa.',
+ long:'La cocina peruana mezcla ingredientes andinos como la papa y el ají con técnicas llegadas de China (chifa) y Japón (nikkei). El resultado es una de las cocinas más celebradas del mundo.',
+ dishes:['Ceviche','Lomo saltado','Ají de gallina','Causa limeña','Anticuchos'],
+ ing:['Ají amarillo','Lima','Papa','Cebolla morada','Maíz morado','Cilantro','Camote'],
+ f:{Picante:65,Ácido:90,Dulce:30,Umami:55},
+ fact:'Perú celebra el Día Nacional del Ceviche cada 28 de junio.'},
+{id:'tailandia',n:'Tailandia',c:'Asia',d:'padthai',bg:'#2a8a8a',dish:'Pad thai',
+ s:'Equilibrio entre dulce, ácido, salado y picante.',
+ long:'Un buen plato tailandés busca el equilibrio de todos los sabores en un solo bocado. Hierbas frescas como la albahaca tailandesa, el galanga o la hierba limón dan su carácter inconfundible.',
+ dishes:['Pad thai','Tom yum','Curry verde','Som tam','Mango sticky rice'],
+ ing:['Salsa de pescado','Tamarindo','Hierba limón','Galanga','Leche de coco','Lima kaffir','Chile'],
+ f:{Picante:85,Ácido:70,Dulce:60,Umami:75},
+ fact:'El pad thai se popularizó en los años 30 y 40 del siglo XX, cuando el gobierno lo promovió como plato nacional.'}
+];
+const S=[
+{n:'Azafrán',col:'#d7261e',o:'Irán, España, Cachemira',sab:'Floral, ligeramente amargo',uso:'Paella, risotto, tajines',t:'Son los estigmas de la flor Crocus sativus, recogidos a mano. Hacen falta unas 150 flores para obtener un solo gramo, por eso es la especia más cara del mundo.'},
+{n:'Comino',col:'#8a5a2b',o:'Mediterráneo oriental',sab:'Terroso y cálido',uso:'Currys, chili, hummus',t:'Una de las especias más antiguas que se conocen. Tostado en seco libera un aroma mucho más intenso y se vuelve imprescindible en India, México y Oriente Medio.'},
+{n:'Cúrcuma',col:'#e39b0b',o:'Sur de Asia',sab:'Terrosa, algo amarga',uso:'Currys, arroces, dal',t:'Es la raíz que da el color dorado a muchos currys. Se usa fresca o seca y molida, y tiñe todo lo que toca, ¡cuidado con la ropa!'},
+{n:'Pimentón',col:'#b81d16',o:'España (de pimientos americanos)',sab:'Dulce, picante o ahumado',uso:'Chorizo, pulpo, patatas bravas',t:'Se obtiene secando y moliendo pimientos rojos. El de la Vera se seca con humo de leña de roble, lo que le da su sabor ahumado tan característico.'},
+{n:'Canela',col:'#9a4a22',o:'Sri Lanka',sab:'Dulce y cálida',uso:'Postres, tajines, moles',t:'Es la corteza interior de un árbol, que se enrolla al secarse. En Marruecos y México se usa tanto en platos dulces como salados.'},
+{n:'Anís estrellado',col:'#5a2a1a',o:'Sur de China y Vietnam',sab:'Anisado, dulce',uso:'Pho, cinco especias chinas',t:'Su forma de estrella de ocho puntas lo hace inconfundible. Es un ingrediente clave del caldo del pho vietnamita y del polvo de cinco especias.'},
+{n:'Cardamomo',col:'#5c8a3c',o:'India y Guatemala',sab:'Fresco, cítrico, resinoso',uso:'Chai, biryani, bollería nórdica',t:'Se considera la «reina de las especias». Curiosamente, uno de los mayores productores del mundo es Guatemala, y en Escandinavia es imprescindible en la repostería.'},
+{n:'Chile ancho',col:'#6b1a14',o:'México',sab:'Afrutado, suave, a pasas',uso:'Moles, salsas, adobos',t:'Es el chile poblano secado. Junto al mulato y el pasilla forma la «santa trinidad» de chiles del mole poblano.'}
+];
+const T=[
+{n:'Sofrito',o:'España e Italia',sh:'La base lenta de mil recetas',col:'#d7261e',
+ d:'Cocinar a fuego bajo cebolla, ajo, pimiento y tomate en aceite de oliva hasta que se confitan y concentran el sabor.',
+ st:['Pica fino cebolla y ajo.','Pocha a fuego bajo 10–15 minutos.','Añade pimiento y luego tomate rallado.','Cocina hasta que el aceite se separe.']},
+{n:'Nixtamalización',o:'Mesoamérica',sh:'El secreto de la tortilla',col:'#e39b0b',
+ d:'Cocer el maíz en agua con cal para ablandarlo, mejorar su valor nutritivo y poder hacer masa para tortillas y tamales.',
+ st:['Cuece el maíz con agua y cal.','Déjalo reposar toda la noche.','Lava bien para quitar la piel.','Muele el grano hasta lograr masa.']},
+{n:'Tempura',o:'Japón',sh:'Rebozado ligero y crujiente',col:'#2a1420',
+ d:'Fritura con una masa muy ligera de harina y agua helada, apenas mezclada, para que quede crujiente y nada aceitosa.',
+ st:['Usa agua con hielo.','Mezcla con palillos, deja grumos.','Pasa el ingrediente seco por harina.','Fríe a 170–180 °C y escurre.']},
+{n:'Tadka',o:'India',sh:'Despertar las especias',col:'#c4572a',
+ d:'Calentar especias enteras en ghee o aceite muy caliente para liberar sus aceites aromáticos y verterlo sobre el plato.',
+ st:['Calienta ghee en un cazo pequeño.','Añade comino y mostaza.','Cuando chisporroteen, añade ajo o chile.','Vierte sobre el dal al momento.']},
+{n:'Salteado al wok',o:'China',sh:'Fuego muy alto, muy poco tiempo',col:'#2a8a8a',
+ d:'Cocinar ingredientes cortados pequeños a fuego muy fuerte, moviéndolos sin parar, para conseguir el aroma tostado del «aliento del wok».',
+ st:['Corta todo antes de empezar.','Calienta el wok hasta que humee.','Saltea en tandas pequeñas.','Añade la salsa al final.']},
+{n:'Curado en cítrico',o:'Perú',sh:'Cocinar sin fuego',col:'#a3326b',
+ d:'El ácido de la lima cambia la textura de las proteínas del pescado, que se vuelve opaco y firme sin necesidad de calor.',
+ st:['Corta pescado muy fresco en dados.','Sala y añade cebolla morada.','Cubre con zumo de lima recién exprimido.','Reposa solo unos minutos y sirve.']}
+];
+const R=[
+{n:'Guacamole',p:'México',time:'10 min',lvl:'Fácil',base:4,
+ i:[['Aguacates maduros',3,'ud'],['Tomate',1,'ud'],['Cebolla blanca',0.25,'ud'],['Cilantro picado',2,'cdas'],['Chile serrano',1,'ud'],['Lima',1,'ud'],['Sal',1,'pizca']],
+ s:['Corta los aguacates, retira el hueso y saca la pulpa a un bol.','Machaca con un tenedor dejando algunos trozos para que tenga textura.','Pica muy fino la cebolla, el tomate sin semillas y el chile.','Mezcla todo con el cilantro, el zumo de lima y la sal.','Prueba, ajusta de lima y sal, y sirve enseguida con totopos.']},
+{n:'Ceviche clásico',p:'Perú',time:'25 min',lvl:'Media',base:4,
+ i:[['Pescado blanco muy fresco',600,'g'],['Limas',10,'ud'],['Cebolla morada',1,'ud'],['Ají amarillo',1,'ud'],['Cilantro',1,'manojo'],['Camote cocido',1,'ud'],['Sal',1,'cdta']],
+ s:['Corta el pescado en dados de unos 2 cm y mantenlo bien frío.','Corta la cebolla en pluma muy fina y lávala en agua con hielo.','Sala el pescado y añade el ají picado sin semillas.','Exprime las limas justo encima, sin apretar demasiado, y mezcla.','Deja reposar 2–3 minutos, añade cebolla y cilantro y sirve con camote.']},
+{n:'Pasta cacio e pepe',p:'Italia',time:'15 min',lvl:'Media',base:2,
+ i:[['Spaghetti o tonnarelli',200,'g'],['Pecorino romano rallado',80,'g'],['Pimienta negra en grano',1,'cdta'],['Sal gruesa',1,'cda']],
+ s:['Cuece la pasta en poca agua con sal para que el agua quede bien almidonada.','Tuesta la pimienta recién molida en una sartén seca unos segundos.','Mezcla el pecorino con un poco de agua de cocción tibia hasta formar una crema.','Pasa la pasta a la sartén con un cucharón de agua y saltea.','Fuera del fuego, añade la crema de queso y remueve rápido hasta que quede sedosa.']}
+];
+
+/* ---------- views & transitions ---------- */
+const views=$$('.view').map(v=>v.dataset.v);
+let cur=null,busy=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+function show(v){
+ $$('.view').forEach(el=>el.classList.toggle('on',el.dataset.v===v));
+ $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+ window.scrollTo(0,0);
+ $$('.view.on .rv').forEach((el,i)=>{el.classList.remove('in');el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
+ if(v==='cocinas')$$('.cz').forEach((c,i)=>c.style.animation=reduce?'':`enter .6s ${i*60}ms both`);
+ cur=v;
+}
+function go(v,push=true){
+ if(!views.includes(v))v='inicio';
+ $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ if(v===cur||busy)return;
+ if(push&&location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+ if(reduce||cur===null){show(v);return}
+ busy=true;const k=$('#curtain');k.className='curtain in';
+ setTimeout(()=>{show(v);k.className='curtain out';setTimeout(()=>{k.className='curtain';busy=false},620)},560);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+$('#burger').onclick=()=>{const n=$('#nav'),o=n.classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+addEventListener('scroll',()=>$('#top').classList.toggle('on',scrollY>500),{passive:true});
+$('#top').onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+/* ticker */
+const names=C.flatMap(c=>c.dishes.slice(0,2));
+$('#tick').innerHTML=[...names,...names].map(n=>`<span>${n}</span>`).join('');
+
+/* ---------- cuisines ---------- */
+const conts=['Todas',...new Set(C.map(c=>c.c))];
+$('#chips').innerHTML=conts.map((c,i)=>`<button class="chip${i?'':' on'}" data-c="${c}">${c}</button>`).join('');
+$('#grid').innerHTML=C.map(c=>`<article class="cz" data-c="${c.c}">
+ <div class="pic" style="background:${c.bg}">${svg(c.d)}</div>
+ <div class="tx"><small>${c.c} · ${c.dish}</small><h3>${c.n}</h3><p>${c.s}</p>
+ <button class="btn" data-open="${c.id}">Ver más <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></article>`).join('');
+$('#chips').addEventListener('click',e=>{
+ const b=e.target.closest('.chip');if(!b)return;
+ $$('.chip').forEach(x=>x.classList.toggle('on',x===b));
+ let i=0;$$('.cz').forEach(c=>{const on=b.dataset.c==='Todas'||c.dataset.c===b.dataset.c;c.classList.toggle('hide',!on);if(on&&!reduce){c.style.animation='none';c.offsetWidth;c.style.animation=`enter .5s ${i++*70}ms both`}});
+});
+
+/* modal */
+let last=null;
+function openC(id){
+ const c=C.find(x=>x.id===id);if(!c)return;last=document.activeElement;
+ $('#box').innerHTML=`<button class="x" id="x" aria-label="Cerrar">×</button>
+ <div class="mtop" style="background:${c.bg}">${svg(c.d)}<div><small style="font-weight:700;opacity:.85">${c.c}</small><h2 id="mtitle" style="color:#fff">${c.n}</h2><p>${c.long}</p></div></div>
+ <div class="mbody">
+  <div><h4>Platos imprescindibles</h4><ul>${c.dishes.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+  <div><h4>Ingredientes clave</h4><div class="tags">${c.ing.map(d=>`<span>${d}</span>`).join('')}</div>
+   <h4 style="margin-top:22px">Perfil de sabor</h4>${Object.entries(c.f).map(([k,v])=>`<div class="meter"><span>${k}</span><div><i data-w="${v}"></i></div></div>`).join('')}</div>
+  <div class="fact"><b>¿Sabías que…?</b> ${c.fact}</div>
+  <div style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px"><button class="btn red" data-go="receta" id="m2r">Ir a recetas</button><button class="btn" data-go="contacto" id="m2c">Pedir más información</button></div>
+ </div>`;
+ $('#modal').classList.add('open');document.body.style.overflow='hidden';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$$('.meter i').forEach(i=>i.style.width=i.dataset.w+'%')));
+ $('#x').focus();$('#x').onclick=closeM;
+ $('#m2r').addEventListener('click',closeM);$('#m2c').addEventListener('click',closeM);
+}
+function closeM(){$('#modal').classList.remove('open');document.body.style.overflow='';if(last)last.focus()}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)openC(b.dataset.open)});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('open'))closeM()});
+
+/* ---------- spices ---------- */
+$('#slist').innerHTML=S.map((s,i)=>`<button role="tab" data-i="${i}"><i style="background:${s.col}"></i>${s.n}</button>`).join('');
+function spice(i){
+ const s=S[i];
+ $$('#slist button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});
+ $('#sp').style.background=s.col;
+ $('#sp').innerHTML=`<svg class="blob" viewBox="0 0 100 100"><path d="M50 0l8 30 30-10-20 25 30 15-32 4 6 32-22-24-22 24 6-32-32-4 30-15L12 20l30 10z" fill="#fff"/></svg>
+ <div class="in"><small style="font-weight:700;opacity:.85">Especia ${i+1} de ${S.length}</small><h3>${s.n}</h3><p>${s.t}</p>
+ <dl><div><dt>Origen</dt><dd>${s.o}</dd></div><div><dt>Sabor</dt><dd>${s.sab}</dd></div><div><dt>Dónde brilla</dt><dd>${s.uso}</dd></div></dl>
+ <div class="nav2" style="margin-top:28px"><button class="btn" data-s="${(i+S.length-1)%S.length}">Anterior</button><button class="btn fill" data-s="${(i+1)%S.length}">Siguiente especia</button></div></div>`;
+}
+$('#slist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)spice(+b.dataset.i)});
+$('#sp').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)spice(+b.dataset.s)});
+spice(0);
+
+/* ---------- techniques ---------- */
+$('#acc').innerHTML=T.map((t,i)=>`<div class="ac rv">
+ <button aria-expanded="false" aria-controls="t${i}"><svg class="ic" viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="${t.col}"/><text x="28" y="36" text-anchor="middle" font-family="Syne" font-weight="800" font-size="22" fill="#fff">${t.n[0]}</text></svg>
+ <div><b>${t.n}</b><span>${t.o} · ${t.sh}</span></div><i class="pl" aria-hidden="true">+</i></button>
+ <div class="more" id="t${i}"><div><div class="pad"><p style="margin:0">${t.d}</p><div><b>Cómo se hace</b><ol>${t.st.map(s=>`<li>${s}</li>`).join('')}</ol></div></div></div></div></div>`).join('');
+$('#acc').addEventListener('click',e=>{const b=e.target.closest('.ac>button');if(!b)return;const a=b.parentElement,o=a.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+/* ---------- recipe ---------- */
+let ri=0,sv=4,st=0;
+$('#rtabs').innerHTML=R.map((r,i)=>`<button class="chip" data-r="${i}">${r.n} · ${r.p}</button>`).join('');
+const fmt=n=>{const r=Math.round(n*4)/4;const w=Math.floor(r),f=r-w;const fr={.25:'¼',.5:'½',.75:'¾'}[f]||'';return (w||!fr?w:'')+fr||'0'};
+function ings(){const r=R[ri];$('#srv').textContent=sv;$('#ing').innerHTML=r.i.map(([n,q,u],k)=>`<li><label><input type="checkbox"><span>${n}</span><em>${u==='pizca'||u==='manojo'?Math.max(1,Math.round(q*sv/r.base))+' '+u:fmt(q*sv/r.base)+' '+u}</em></label></li>`).join('')}
+function step(){
+ const r=R[ri],n=r.s.length,fin=st>=n;
+ $('#bar').style.width=(fin?100:st/n*100)+'%';
+ $('#step').style.display=fin?'none':'';$('#done').classList.toggle('on',fin);
+ if(!fin)$('#step').innerHTML=`<div class="n">${String(st+1)}</div><p>${r.s[st]}</p>`;
+ $('#dots').innerHTML=r.s.map((_,k)=>`<i class="${k===st?'on':''}"></i>`).join('');
+ $('#prev').disabled=st===0;$('#prev').style.opacity=st===0?.4:1;
+ $('#next').textContent=fin?'Empezar de nuevo':st===n-1?'Terminar':'Siguiente paso';
+}
+function recipe(i){ri=i;sv=R[i].base;st=0;const r=R[i];
+ $$('#rtabs .chip').forEach((b,k)=>b.classList.toggle('on',k===i));
+ $('#rname').textContent=r.n;$('#rmeta').innerHTML=`<span>${r.p}</span><span>${r.time}</span><span>Dificultad: ${r.lvl}</span>`;
+ ings();step();}
+$('#rtabs').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)recipe(+b.dataset.r)});
+$('#plus').onclick=()=>{if(sv<12){sv++;ings()}};
+$('#minus').onclick=()=>{if(sv>1){sv--;ings()}};
+$('#next').onclick=()=>{st=st>=R[ri].s.length?0:st+1;step()};
+$('#prev').onclick=()=>{if(st>0){st--;step()}};
+recipe(0);
+
+/* ---------- contact ---------- */
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const m=$('#fmail').value.trim(),n=$('#fname').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){$('#ferr').textContent='Escribe un correo válido, por ejemplo tucorreo@gmail.com';$('#fmail').focus();return}
+ $('#ferr').textContent='';
+ $('#okt').textContent=n?`¡Gracias, ${n}!`:'¡Gracias!';
+ $('#okp').textContent=`Hemos apuntado ${m}. Te contactaremos muy pronto con todo lo que necesitas saber.`;
+ $('#ok').classList.add('on');
+});
+$('#again').onclick=()=>{$('#form').reset();$('#ok').classList.remove('on')};
+
+go(location.hash.slice(1)||'inicio',false);
+}
+</script>
+</body>
+</html>
